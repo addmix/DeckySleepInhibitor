@@ -9,12 +9,9 @@ import {
 import { VFC } from "react";
 import { useState } from 'react'
 import { GiNightSleep } from "react-icons/gi";
-import i18n from './i18n'
 
 let backendRunning = false;
 let showNotify     = false;
-let language = i18n.getCurrentLanguage()
-const t = i18n.useTranslations(language)
 
 const RUN_ON_LOGIN = "run_on_login"
 const SHOW_NOTIFY  = "show_notify"
@@ -35,10 +32,10 @@ const Content: VFC<{ serverApi: ServerAPI }> = ({serverApi}) => {
     return await serverApi.callPluginMethod<any, any>("set_settings", {key: key, value: value});
   }
   return (
-    <PanelSection title={t('Settings')}>
+    <PanelSection title="Settings">
       <PanelSectionRow>
       <ToggleField
-          label={t('Background Monitor')}
+          label="Sleep Inhibitor Forwarding"
           onChange={async (checked) => {
             setRunning(checked)
             backendRunning = checked
@@ -47,11 +44,11 @@ const Content: VFC<{ serverApi: ServerAPI }> = ({serverApi}) => {
           }}
           checked={running}
           />
-      <label>{t('bg_tip')}</label>
+      <label>Forward sleep inhibitor requests to Steam's ScreenSaver API.</label>
       </PanelSectionRow>
       <PanelSectionRow>
       <ToggleField
-          label={t('Show Notify')}
+          label="Show Notifications"
           onChange={async (checked) => {
             setNotify(checked)
             showNotify = checked
@@ -59,7 +56,7 @@ const Content: VFC<{ serverApi: ServerAPI }> = ({serverApi}) => {
           }}
           checked={notify}
           />
-      <label>{t('notify_tip')}</label>
+      <label>Show a toast when an inhibitor is created/removed.</label>
       </PanelSectionRow>
     </PanelSection>
   );
@@ -96,8 +93,8 @@ export default definePlugin((serverApi: ServerAPI) => {
   const notifyInhibitState = (inhibited: boolean) => {
     if (!showNotify) return
     clearTimeout(release_notification_timer)
-    if (inhibited) showToast(t("Inhibit"))
-    else release_notification_timer = setTimeout(() => showToast(t("UnInhibit")), 2_000)
+    if (inhibited) showToast("Inhibit")
+    else release_notification_timer = setTimeout(() => showToast("Uninhibit"), 1_000)
   }
 
   let inhibit_poll_interval = setInterval(async () => {
