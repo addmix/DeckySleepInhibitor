@@ -368,7 +368,7 @@ class Plugin:
 
     async def _unload(self):
         decky_plugin.logger.info("Goodnight World!")
-        await stop_dbus()
+        await self.stop_backend()
 
     async def _uninstall(self):
         remove_portal_files()
