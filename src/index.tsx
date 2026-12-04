@@ -84,7 +84,7 @@ export default definePlugin((serverApi: ServerAPI) => {
 
   const showToast = (body: string) => {
     serverApi.toaster.toast({
-      title: t("ScreenSaver"),
+      title: "Sleep Inhibitor",
       body: body,
       duration: 1_500,
       sound: 1,
@@ -122,7 +122,7 @@ export default definePlugin((serverApi: ServerAPI) => {
   }, 0);
 
   return {
-    title: <div className={staticClasses.Title}>Suspend Manager</div>,
+    title: <div className={staticClasses.Title}>Sleep Inhibitor</div>,
     content: <Content serverApi={serverApi} />,
     icon: <GiNightSleep />,
     onDismount() {

@@ -1,25 +1,19 @@
-# Decky Screen Saver
+# Sleep Inhibitor
 
-[中文说明](./README_ZH.md)
-
-This is a plugin for Decky Loader (A plugin loader for the Steam Deck), it will automatically inhibit screensaver during video playback under SteamOS game mode.
+Sleep Inhibitor is a plugin for Decky Loader which implements missing sleep-inhibition paths so that applications can reliably prevent system sleep.
 
 ### How to install
 
 1. Install Decky Loader: https://decky.xyz
-2. Download `ScreenSaver.zip` from: https://github.com/xfangfang/DeckyInhibitScreenSaver/releases
-3. Unzip `ScreenSaver.zip` to the `/home/deck/homebrew/plugins` directory and restart Steam
+2. Download the latest release zip from: https://github.com/addmix/DeckySleepInhibitor/releases
+3. Unzip it to the `~/homebrew/plugins` directory and restart Steam
 
-[Welcome to buy me a cup of coffee](https://www.paypal.me/xfangfang)
+### How this plugin works
 
-### How does this plugin work
+Sleep Inhibitor monitors the D-Bus sleep inhibitor paths that aren't implemented by the Steam client, and forwards the requests to the ScreenSaver interface that Steam does implement.
 
-In SteamDeck game mode, when using the browser or video player, SteamDeck will automatically suspend in a few minutes. You need to manually modify the relevant system settings to prevent this behavior.
-
-This plugin registers and monitors the missing D-Bus services in game mode, and proxies the requests to Steam's ScreenSaver interface.
-
-
-### Compatible application
+### Compatible applications
 - [x] VLC
 - [x] Chrome
+- [x] Moonfin (Flatpak, via xdg-desktop-portal)
 - [x] mpv (Works out-of-the-box with the Flathub build; all other packages require [mpv_inhibit_gnome](https://github.com/Guldoman/mpv_inhibit_gnome))

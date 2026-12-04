@@ -1,10 +1,10 @@
 {
-  "name": "ScreenSaver",
-  "author": "xfangfang",
+  "name": "Sleep Inhibitor",
+  "author": "addmix",
   "flags": [],
   "publish": {
-    "tags": ["dbus", "screensaver"],
-    "description": "Inhibit screensaver during video playback.",
-    "image": "https://opengraph.githubassets.com/1/xfangfang/DeckyInhibitScreenSaver"
+    "tags": ["dbus", "sleep", "screensaver"],
+    "description": "Adds the missing sleep-inhibition paths in Steam Game Mode, so that apps can reliably prevent system sleep.",
+    "image": "https://opengraph.githubassets.com/1/addmix/DeckySleepInhibitor"
   }
 }

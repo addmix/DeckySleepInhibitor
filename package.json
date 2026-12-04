@@ -1,7 +1,7 @@
 {
-  "name": "decky-inhibit-screensaver",
-  "version": "1.1.2",
-  "description": "Inhibit screensaver during video playback",
+  "name": "decky-sleep-inhibitor",
+  "version": "2.0.0",
+  "description": "Adds the missing sleep-inhibition paths in Steam Game Mode, so apps can keep the system awake",
   "scripts": {
     "build": "shx rm -rf dist && rollup -c",
     "watch": "rollup -c -w",
@@ -9,21 +9,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xfangfang/DeckyInhibitScreenSaver.git"
+    "url": "git+https://github.com/addmix/DeckySleepInhibitor.git"
   },
   "keywords": [
     "decky",
     "plugin",
-    "plugin-template",
-    "steam-deck",
-    "deck"
+    "steam",
+    "steamos",
+    "bazzite",
+    "htpc",
+    "game-mode",
+    "sleep",
+    "screensaver"
   ],
-  "author": "xfangfang <xfangfang@126.com>",
+  "author": "addmix",
   "license": "BSD-3-Clause",
   "bugs": {
-    "url": "https://github.com/xfangfang/DeckyInhibitScreenSaver/issues"
+    "url": "https://github.com/addmix/DeckySleepInhibitor/issues"
   },
-  "homepage": "https://github.com/xfangfang/DeckyInhibitScreenSaver#readme",
+  "homepage": "https://github.com/addmix/DeckySleepInhibitor#readme",
   "devDependencies": {
     "@rollup/plugin-commonjs": "^21.1.0",
     "@rollup/plugin-json": "^4.1.0",
