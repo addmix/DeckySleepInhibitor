@@ -62,11 +62,12 @@ async def forward_to_screensaver_service(member, signature, body):
                            'org.freedesktop.ScreenSaver', member, signature, body)
 
 PORTAL_INTERFACE_NAME = 'org.freedesktop.impl.portal.Inhibit'
-PORTAL_DBUS_NAME = 'org.freedesktop.impl.portal.inhibitdecky'
-PORTAL_INSTALL_DIR = '~/.local/share/decky-portals'
+PORTAL_DBUS_NAME = 'org.freedesktop.impl.portal.inhibit.deckysleepinhibitor'
+PORTAL_INSTALL_DIR = '~/.local/share/decky-sleep-inhibitor'
+LEGACY_PORTAL_INSTALL_DIR = '~/.local/share/decky-portals'
 PORTAL_DROPIN_DIR = '~/.config/systemd/user/xdg-desktop-portal.service.d'
-PORTAL_BACKEND_FILE_NAME = '50-inhibit-decky.portal'
-PORTAL_DROPIN_FILE_NAME = '20-decky-portals.conf'
+PORTAL_BACKEND_FILE_NAME = '50-decky-sleep-inhibitor.portal'
+PORTAL_DROPIN_FILE_NAME = '50-decky-sleep-inhibitor.conf'
 SHIPPED_PORTAL_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'portal')
 
 
@@ -114,7 +115,9 @@ async def install_portal_files():
     xdg-desktop-portal with no portal files at all. Point it at a directory we own
     so applications can inhibit through the portal again.
     """
-    if (await portal_daemon_environment()).get('XDG_DESKTOP_PORTAL_DIR', None) != '':
+    portal_environment = await portal_daemon_environment()
+    portal_dir = portal_environment.get('XDG_DESKTOP_PORTAL_DIR', None)
+    if portal_dir not in ('', os.path.expanduser(LEGACY_PORTAL_INSTALL_DIR)):
         decky_plugin.logger.info('portal backend not installed: the portal is not missing its search path')
         return
     changed_file_names = []

@@ -1,4 +1,4 @@
 [portal]
-DBusName=org.freedesktop.impl.portal.inhibitdecky
+DBusName=org.freedesktop.impl.portal.inhibit.deckysleepinhibitor
 Interfaces=org.freedesktop.impl.portal.Inhibit;
 UseIn=gamescope
