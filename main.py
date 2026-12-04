@@ -3,6 +3,11 @@ import shutil
 
 import decky_plugin
 import subprocess
+import typing
+
+if not hasattr(typing, 'no_type_check_decorator'):
+    typing.no_type_check_decorator = lambda func: func
+
 from settings import SettingsManager
 
 def import_third_party_lib():
