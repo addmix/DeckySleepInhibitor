@@ -68,7 +68,10 @@ LEGACY_PORTAL_INSTALL_DIR = '~/.local/share/decky-portals'
 PORTAL_DROPIN_DIR = '~/.config/systemd/user/xdg-desktop-portal.service.d'
 PORTAL_BACKEND_FILE_NAME = '50-decky-sleep-inhibitor.portal'
 PORTAL_DROPIN_FILE_NAME = '50-decky-sleep-inhibitor.conf'
-SHIPPED_PORTAL_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'portal')
+PLUGIN_DIR = os.path.dirname(os.path.realpath(__file__))
+SHIPPED_PORTAL_DIR = os.path.join(PLUGIN_DIR, 'portal')
+if not os.path.isdir(SHIPPED_PORTAL_DIR):
+    SHIPPED_PORTAL_DIR = os.path.join(PLUGIN_DIR, 'defaults', 'portal')
 
 
 def portal_file_targets():
